@@ -17,23 +17,30 @@
     </div>
 
     <!-- Login Form -->
-    <div class="well">
-        <h4>Login</h4>
-        <form action="includes/login.php" method="POST">
-            <div class="form-group">
-                <input type="text" name="username" class="form-control" placeholder="Enter Username">
-            </div>
-            <div class="form-group">
-                <input type="password" name="password" class="form-control" placeholder="Enter Password">
-            </div>
-            <div class="form-group">
-                <button class="btn btn-primary" type="submit" name="login">
-                    Login
-                </button>
-
-            </div>
-        </form>
-    </div>
+    <?php if (!isset($_SESSION['username'])): ?>
+        <div class="well">
+            <h4>Login</h4>
+            <form action="includes/login.php" method="POST">
+                <div class="form-group">
+                    <input type="text" name="username" class="form-control" placeholder="Enter Username">
+                </div>
+                <div class="form-group">
+                    <input type="password" name="password" class="form-control" placeholder="Enter Password">
+                </div>
+                <div class="form-group">
+                    <button class="btn btn-primary" type="submit" name="login">
+                        Login
+                    </button>
+                </div>
+            </form>
+        </div>
+    <?php else: ?>
+        <div class="well">
+            <h4>Logged in as <?php echo $_SESSION['username']; ?></h4>
+            <p>Welcome back! You can now manage your profile or posts.</p>
+            <a href="includes/logout.php" class="btn btn-danger btn-sm">Log Out</a>
+        </div>
+    <?php endif; ?>
 
     <!-- Blog Categories Well -->
     <div class="well">

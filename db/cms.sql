@@ -122,61 +122,113 @@ INSERT INTO `users` (`user_id`, `user_name`, `user_password`, `user_firstname`, 
 (1, 'root', 'toor', 'Oussama', 'Bensaid', 'root@localhost.local', '', 'Admin', ''),
 (3, 'walidb', '123456', 'Walid', 'Bensaid', 'walid.bensaid@gmail.com', '', 'Admin', ' $2y$10$iusesomecrazystrings22 ');
 
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `products`
+--
+
+CREATE TABLE `products` (
+  `product_id` int(11) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `description` varchar(100) DEFAULT NULL,
+  `price` decimal(15,3) NOT NULL,
+  `stock_quantity` int(11) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `products`
+--
+
+INSERT INTO `products` (`product_id`, `name`, `description`, `price`, `stock_quantity`) VALUES
+(1, 'Mechanical Keyboard', 'RGB Backlit Gaming Keyboard', 89.990, 50),
+(2, 'Gaming Mouse', 'High-precision wireless mouse', 59.500, 120),
+(3, 'USB-C Hub', '7-in-1 multi-port adapter', 35.000, 200),
+(4, 'Laptop Stand', 'Ergonomic aluminum stand', 45.250, 75);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `orders`
+--
+
+CREATE TABLE `orders` (
+  `order_id` int(11) NOT NULL,
+  `user_id` int(3) NOT NULL,
+  `total_amount` decimal(15,3) NOT NULL,
+  `order_date` timestamp NOT NULL DEFAULT current_timestamp(),
+  `status` enum('pending','shipped','delivered') NOT NULL DEFAULT 'pending'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `orders`
+--
+
+INSERT INTO `orders` (`order_id`, `user_id`, `total_amount`, `status`) VALUES
+(1, 1, 149.490, 'shipped'),
+(2, 3, 35.000, 'pending'),
+(3, 1, 45.250, 'delivered');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `order_items`
+--
+
+CREATE TABLE `order_items` (
+  `order_item_id` int(11) NOT NULL,
+  `order_id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `quantity` int(11) NOT NULL,
+  `price` decimal(15,3) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `order_items`
+--
+
+INSERT INTO `order_items` (`order_item_id`, `order_id`, `product_id`, `quantity`, `price`) VALUES
+(1, 1, 1, 1, 89.990), -- Keyboard for Order 1
+(2, 1, 2, 1, 59.500), -- Mouse for Order 1
+(3, 2, 3, 1, 35.000), -- USB-C Hub for Order 2
+(4, 3, 4, 1, 45.250); -- Laptop Stand for Order 3
+
 --
 -- Indexes for dumped tables
 --
 
---
--- Indexes for table `categories`
---
-ALTER TABLE `categories`
-  ADD PRIMARY KEY (`cat_id`);
+-- 1. ADD PRIMARY KEYS FIRST
+ALTER TABLE `categories` ADD PRIMARY KEY (`cat_id`);
+ALTER TABLE `comments` ADD PRIMARY KEY (`comment_id`);
+ALTER TABLE `posts` ADD PRIMARY KEY (`post_id`);
+ALTER TABLE `users` ADD PRIMARY KEY (`user_id`);
+ALTER TABLE `products` ADD PRIMARY KEY (`product_id`);
+ALTER TABLE `orders` ADD PRIMARY KEY (`order_id`);
+ALTER TABLE `order_items` ADD PRIMARY KEY (`order_item_id`);
 
---
--- Indexes for table `comments`
---
-ALTER TABLE `comments`
-  ADD PRIMARY KEY (`comment_id`);
+-- 2. ADD AUTO_INCREMENT (Do this BEFORE Foreign Keys)
+ALTER TABLE `categories` MODIFY `cat_id` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+ALTER TABLE `comments` MODIFY `comment_id` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+ALTER TABLE `posts` MODIFY `post_id` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+ALTER TABLE `users` MODIFY `user_id` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+ALTER TABLE `products` MODIFY `product_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+ALTER TABLE `orders` MODIFY `order_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+ALTER TABLE `order_items` MODIFY `order_item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
---
--- Indexes for table `posts`
---
-ALTER TABLE `posts`
-  ADD PRIMARY KEY (`post_id`);
+-- 3. ADD SEARCH INDEXES (Optional but helpful)
+ALTER TABLE `orders` ADD KEY `user_id` (`user_id`);
+ALTER TABLE `order_items` ADD KEY `order_id` (`order_id`);
+ALTER TABLE `order_items` ADD KEY `product_id` (`product_id`);
 
---
--- Indexes for table `users`
---
-ALTER TABLE `users`
-  ADD PRIMARY KEY (`user_id`);
+-- 4. ADD FOREIGN KEY CONSTRAINTS LAST
+ALTER TABLE `orders`
+  ADD CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`);
 
---
--- AUTO_INCREMENT for dumped tables
---
+ALTER TABLE `order_items`
+  ADD CONSTRAINT `order_items_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `orders` (`order_id`),
+  ADD CONSTRAINT `order_items_ibfk_2` FOREIGN KEY (`product_id`) REFERENCES `products` (`product_id`);
 
---
--- AUTO_INCREMENT for table `categories`
---
-ALTER TABLE `categories`
-  MODIFY `cat_id` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
-
---
--- AUTO_INCREMENT for table `comments`
---
-ALTER TABLE `comments`
-  MODIFY `comment_id` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
-
---
--- AUTO_INCREMENT for table `posts`
---
-ALTER TABLE `posts`
-  MODIFY `post_id` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
-
---
--- AUTO_INCREMENT for table `users`
---
-ALTER TABLE `users`
-  MODIFY `user_id` int(3) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

@@ -27,10 +27,11 @@ if (isset($_POST['login'])) {
             $user_lastname = $Row['user_lastname'];
             $user_password = $Row['user_password'];
 
-            // Engrypt Password.
+            // Encrypt Password.
             $password = crypt($user_password, $password);
 
             if ($username === $user_name || $password === $user_password) {
+                $_SESSION['user_id'] = $user_id;
                 $_SESSION['username'] = $user_name;
                 $_SESSION['firstname'] = $user_firstname;
                 $_SESSION['lastname'] = $user_lastname;

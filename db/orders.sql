@@ -1,21 +1,11 @@
-CREATE TABLE products (
-    product_id INT PRIMARY KEY AUTO_INCREMENT,
-    name VARCHAR(100),
-    description VARCHAR(100),
-    price DECIMAL(15, 3),
-    stock_quantity INT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
 CREATE TABLE orders (
-    order_id INT PRIMARY KEY AUTO_INCREMENT,
-    user_id INT,
-    total_amount DECIMAL(15, 3),
-    order_date TIMESTAMP,
+    order_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    total_amount DECIMAL(10, 2) NOT NULL,
+    order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     status ENUM("pending", "shipped", "delivered"),
     FOREIGN KEY (user_id) REFERENCES users(user_id)
 );
-
 CREATE TABLE order_items (
     order_item_id INT PRIMARY KEY AUTO_INCREMENT,
     order_id INT,

@@ -87,9 +87,9 @@ try {
     $mail->isSMTP();
     $mail->Host = 'sandbox.smtp.mailtrap.io';
     $mail->SMTPAuth = true;
-    $mail->Username = '865e7bdb72711a';
-    $mail->Password = 'e586d24aa33533';
-    $mail->Port = 2525;
+    $mail->Username = '6f83098ecdfe28';
+    $mail->Password = '83be48b831fb56';
+    $mail->Port = 587;
 
     $mail->setFrom('sales@cms-blog.com', 'CMS Shop');
     $mail->addAddress($customer_email, $customer_name);
